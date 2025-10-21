@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-cfasync="false" type='text/javascript' src='//quakedevastatedprinter.com/31/a9/52/31a9522d8647914c2a6e3ebf1dbf7bd8.js'></script>
+<a href="https://chaindoorman.com/ywsp71h8c?key=09d80910fb958705e01951306d2d2179"></a>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Add Papa Parse CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent: #4a76d0;
+            --online: #10b981;
+            --offline: #ef4444;
+            --pending: #f59e0b;
+            --unknown: #6b7280;
+            --upvote: #10b981;
+            --downvote: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(74, 118, 208, 0.2);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-instructions {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .search-instructions code {
+            background-color: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .sort-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .sort-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--bg-tertiary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sort-btn:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        .sort-btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-card {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .online .stat-value {
+            color: var(--online);
+        }
+        
+        .offline .stat-value {
+            color: var(--offline);
+        }
+        
+        .pending .stat-value {
+            color: var(--pending);
+        }
+        
+        .websites-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .websites-table th {
+            background-color: var(--bg-tertiary);
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--bg-tertiary);
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .websites-table th:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .websites-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        
+        .websites-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .websites-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .url-cell {
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        .url-link {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .url-link:hover {
+            color: #3a66c0;
+            text-decoration: underline;
+        }
+        
+        .status-cell {
+            text-align: center;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-online {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--online);
+        }
+        
+        .status-offline {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--offline);
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--pending);
+        }
+        
+        .status-unknown {
+            background-color: rgba(107, 114, 128, 0.2);
+            color: var(--unknown);
+        }
+        
+        .type-cell, .lang-cell {
+            color: var(--text-secondary);
+        }
+        
+        .votes-cell {
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .votes-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .vote-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .vote-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .upvote-btn:hover {
+            color: var(--upvote);
+        }
+        
+        .downvote-btn:hover {
+            color: var(--downvote);
+        }
+        
+        .vote-btn.voted {
+            transform: scale(1.3);
+        }
+        
+        .upvote-btn.voted {
+            color: var(--upvote);
+        }
+        
+        .downvote-btn.voted {
+            color: var(--downvote);
+        }
+        
+        .vote-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .vote-count {
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .upvote-count {
+            color: var(--upvote);
+        }
+        
+        .downvote-count {
+            color: var(--downvote);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+        
+        .error {
+            text-align: center;
+            padding: 60px;
+            color: var(--offline);
+            font-size: 1.2rem;
+        }
+        
+        .refresh-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .refresh-btn:hover {
+            background-color: #3a66c0;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background-color: var(--online);
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background-color: var(--offline);
+        }
+
+        .pagination-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .items-per-page {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .items-per-page select {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--bg-tertiary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .pagination-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--bg-tertiary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background-color: var(--bg-tertiary);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .pagination-ellipsis {
+            color: var(--text-secondary);
+            padding: 8px 12px;
+        }
+
+        .pagination-info {
+            text-align: center;
+            color: var(--text-secondary);
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        .protection-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(239, 68, 68, 0.95);
+            color: white;
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.3s ease;
+            max-width: 90%;
+            width: auto;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        
+        .protection-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(26, 42, 108, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 9999;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .protection-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .websites-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .sort-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .sort-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                transform: translateY(-100px);
+            }
+            
+            .notification.show {
+                transform: translateY(0);
+            }
+            
+            .protection-status {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                justify-content: center;
+            }
+            
+            .protection-alert {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            .pagination-controls {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+
+            .pagination-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+<script data-cfasync="false" type='text/javascript' src='//chaindoorman.com/31/a9/52/31a9522d8647914c2a6e3ebf1dbf7bd8.js'></script>
+</head>
+<body>
+    <div class="protection-status">
+        <div class="protection-icon"></div>
+        Content Protection: Active
+    </div>
+    
+    <div id="protectionAlert" class="protection-alert">
+        This action is disabled to protect the content.
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>DOX</h1>
+            <p class="subtitle">High-Risk Intelligence: No CONCORD, No Rules</p>
+        </header>
+        
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search URLs, types, languages, or status (online/offline)...">
+            </div>
+        </div>
+        
+        <div class="search-instructions">
+            <div><strong>Search Tips:</strong></div>
+            <div>• Multiple terms: <code>online, steroids, eng</code> (finds sites matching ALL terms)</div>
+            <div>• Exclude: <code>exclude: .com</code> or <code>exclude: drugs</code> (removes matching results)</div>
+            <div>• Search fields: URL, Type, Language, Status (online/offline)</div>
+        </div>
+        
+        <div class="sort-controls">
+            <button class="sort-btn" id="sortUpvotes">
+                <i class="fas fa-sort-amount-up"></i> Most Upvotes
+            </button>
+            <button class="sort-btn" id="sortDownvotes">
+                <i class="fas fa-sort-amount-down"></i> Most Downvotes
+            </button>
+            <button class="sort-btn" id="sortLeastUpvotes">
+                <i class="fas fa-sort-amount-up-alt"></i> Least Upvotes
+            </button>
+            <button class="sort-btn" id="sortLeastDownvotes">
+                <i class="fas fa-sort-amount-down-alt"></i> Least Downvotes
+            </button>
+            <button class="sort-btn" id="sortReset">
+                <i class="fas fa-sync"></i> Reset Sort
+            </button>
+            <button class="sort-btn" id="quickRefresh">
+                <i class="fas fa-redo-alt"></i> Refresh Data
+            </button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card online">
+                <div class="stat-label">Online</div>
+                <div class="stat-value" id="onlineCount">0</div>
+            </div>
+            <div class="stat-card offline">
+                <div class="stat-label">Offline</div>
+                <div class="stat-value" id="offlineCount">0</div>
+            </div>
+            <div class="stat-card pending">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value" id="pendingCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total</div>
+                <div class="stat-value" id="totalCount">0</div>
+            </div>
+        </div>
+
+        <div class="pagination-controls">
+            <div class="items-per-page">
+                <span>Show:</span>
+                <select id="itemsPerPage">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="0">View All</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="websitesContainer">
+            <div class="loading" id="loadingMessage">Loading website data...</div>
+        </div>
+
+        <div class="pagination-info" id="paginationInfo"></div>
+        <div class="pagination" id="pagination"></div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="refresh-btn" id="refreshBtn">Refresh Status & Votes</button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // ==================== CONTENT PROTECTION ====================
+        
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showProtectionAlert();
+        });
+        
+        document.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            showProtectionAlert();
+        });
+        
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+        
+        function showProtectionAlert() {
+            const alertBox = document.getElementById('protectionAlert');
+            alertBox.style.display = 'block';
+            
+            setTimeout(function() {
+                alertBox.style.display = 'none';
+            }, 2000);
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X' || e.key === 'v' || e.key === 'V')) {
+                e.preventDefault();
+                showProtectionAlert();
+            }
+            
+            if (e.key === 'ContextMenu') {
+                e.preventDefault();
+                showProtectionAlert();
+            }
+            
+            if (e.key === 'F12') {
+                e.preventDefault();
+                showProtectionAlert();
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+                e.preventDefault();
+                showProtectionAlert();
+            }
+            
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                showProtectionAlert();
+            }
+        });
+
+        // ==================== UPDATED FOR VERCEL PROXY ====================
+        
+        // Use Vercel proxy instead of direct Google Sheets URL
+        const PROXY_API_URL = '/api/sheets';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHEFkKDTeUc99Dcv3iu5x6Zw3rGdH0X_5EI9ahu6B55FMB4tkNvARFwouDWhQIt8M_/exec';
+        
+        // State management
+        let websites = [];
+        let filteredWebsites = [];
+        let currentSort = null;
+        let userVotes = JSON.parse(localStorage.getItem('doxUserVotes')) || {};
+        
+        // Pagination state
+        let currentPage = 1;
+        let itemsPerPage = 25;
+        let totalPages = 1;
+        
+        // DOM elements
+        const websitesContainer = document.getElementById('websitesContainer');
+        const searchInput = document.getElementById('searchInput');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const quickRefresh = document.getElementById('quickRefresh');
+        const onlineCount = document.getElementById('onlineCount');
+        const offlineCount = document.getElementById('offlineCount');
+        const pendingCount = document.getElementById('pendingCount');
+        const totalCount = document.getElementById('totalCount');
+        const sortUpvotes = document.getElementById('sortUpvotes');
+        const sortDownvotes = document.getElementById('sortDownvotes');
+        const sortLeastUpvotes = document.getElementById('sortLeastUpvotes');
+        const sortLeastDownvotes = document.getElementById('sortLeastDownvotes');
+        const sortReset = document.getElementById('sortReset');
+        const notification = document.getElementById('notification');
+        const itemsPerPageSelect = document.getElementById('itemsPerPage');
+        const paginationInfo = document.getElementById('paginationInfo');
+        const paginationContainer = document.getElementById('pagination');
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWebsites();
+            
+            // Set up event listeners
+            searchInput.addEventListener('input', filterWebsites);
+            refreshBtn.addEventListener('click', refreshAllData);
+            quickRefresh.addEventListener('click', refreshAllData);
+            itemsPerPageSelect.addEventListener('change', handleItemsPerPageChange);
+            
+            // Sorting event listeners
+            sortUpvotes.addEventListener('click', () => sortWebsites('upvotes', 'desc'));
+            sortDownvotes.addEventListener('click', () => sortWebsites('downvotes', 'desc'));
+            sortLeastUpvotes.addEventListener('click', () => sortWebsites('upvotes', 'asc'));
+            sortLeastDownvotes.addEventListener('click', () => sortWebsites('downvotes', 'asc'));
+            sortReset.addEventListener('click', () => sortWebsites('reset'));
+        });
+        
+        // Show notification
+        function showNotification(message, isError = false) {
+            notification.textContent = message;
+            notification.className = `notification ${isError ? 'error' : ''} show`;
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Handle items per page change
+        function handleItemsPerPageChange() {
+            itemsPerPage = parseInt(this.value);
+            currentPage = 1;
+            updatePagination();
+            renderWebsites();
+        }
+        
+        // Update pagination information and controls
+        function updatePagination() {
+            const totalItems = filteredWebsites.length;
+            totalPages = itemsPerPage === 0 ? 1 : Math.ceil(totalItems / itemsPerPage);
+            
+            if (itemsPerPage === 0) {
+                paginationInfo.textContent = `Showing all ${totalItems} websites`;
+            } else {
+                const start = ((currentPage - 1) * itemsPerPage) + 1;
+                const end = Math.min(currentPage * itemsPerPage, totalItems);
+                paginationInfo.textContent = `Showing ${start}-${end} of ${totalItems} websites`;
+            }
+            
+            renderPagination();
+        }
+        
+        // Render pagination buttons
+        function renderPagination() {
+            if (itemsPerPage === 0 || totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `<button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}">Prev</button>`;
+            
+            // Always show first page
+            paginationHTML += `<button class="pagination-btn ${currentPage === 1 ? 'active' : ''}" data-page="1">1</button>`;
+            
+            // Show ellipsis if needed
+            if (currentPage > 3) {
+                paginationHTML += '<span class="pagination-ellipsis">...</span>';
+            }
+            
+            // Show pages around current page
+            const startPage = Math.max(2, currentPage - 1);
+            const endPage = Math.min(totalPages - 1, currentPage + 1);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                if (i > 1 && i < totalPages) {
+                    paginationHTML += `<button class="pagination-btn ${currentPage === i ? 'active' : ''}" data-page="${i}">${i}</button>`;
+                }
+            }
+            
+            // Show ellipsis if needed
+            if (currentPage < totalPages - 2) {
+                paginationHTML += '<span class="pagination-ellipsis">...</span>';
+            }
+            
+            // Always show last page if there is more than one page
+            if (totalPages > 1) {
+                paginationHTML += `<button class="pagination-btn ${currentPage === totalPages ? 'active' : ''}" data-page="${totalPages}">${totalPages}</button>`;
+            }
+            
+            // Next button
+            paginationHTML += `<button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">Next</button>`;
+            
+            paginationContainer.innerHTML = paginationHTML;
+            
+            // Add event listeners to pagination buttons
+            paginationContainer.querySelectorAll('.pagination-btn:not(:disabled)').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const page = parseInt(this.getAttribute('data-page'));
+                    if (page && page !== currentPage) {
+                        currentPage = page;
+                        renderWebsites();
+                    }
+                });
+            });
+        }
+        
+        // Get current page data
+        function getCurrentPageData() {
+            if (itemsPerPage === 0) {
+                return filteredWebsites;
+            }
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            return filteredWebsites.slice(startIndex, endIndex);
+        }
+        
+        // Load website data using Vercel proxy
+        async function loadWebsites() {
+            try {
+                showLoading('Loading website data...');
+                
+                // Fetch from our Vercel proxy instead of directly from Google Sheets
+                const response = await fetch(PROXY_API_URL);
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error);
+                }
+
+                // Use Papa Parse with the CSV data from our proxy
+                Papa.parse(result.data, {
+                    header: true,
+                    complete: function(results) {
+                        if (results.errors && results.errors.length > 0) {
+                            console.warn('Papa Parse warnings:', results.errors);
+                        }
+                        
+                        const data = results.data;
+                        
+                        if (!data || data.length === 0) {
+                            throw new Error('No data found in the spreadsheet');
+                        }
+                        
+                        // Process the data
+                        websites = data.map(row => {
+                            const url = row.URL || '';
+                            const type = row.TYPE || '';
+                            const language = row.LANG || '';
+                            
+                            const upvotes = parseInt(row.UP) || 0;
+                            const downvotes = parseInt(row.DOWN) || 0;
+                            
+                            return {
+                                url: url,
+                                type: type.trim() || 'N/A',
+                                language: language.trim() || 'N/A',
+                                upvotes: upvotes,
+                                downvotes: downvotes,
+                                status: 'pending'
+                            };
+                        }).filter(site => {
+                            if (!site.url || site.url.trim() === '') return false;
+                            const urlRegex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+                            return urlRegex.test(site.url) || site.url.includes('.');
+                        });
+                        
+                        if (websites.length === 0) {
+                            throw new Error('No valid URLs found.');
+                        }
+                        
+                        filteredWebsites = [...websites];
+                        currentPage = 1;
+                        updatePagination();
+                        checkAllStatuses();
+                        updateStats();
+                        renderWebsites();
+                        
+                    },
+                    error: function(error) {
+                        throw new Error('Failed to parse data: ' + error.message);
+                    }
+                });
+                
+            } catch (error) {
+                showError('Failed to load website data: ' + error.message);
+                console.error('Error details:', error);
+            }
+        }
+        
+        // Check status for all websites
+        async function checkAllStatuses() {
+            showLoading('Checking website statuses...');
+            
+            const batchSize = 5;
+            for (let i = 0; i < websites.length; i += batchSize) {
+                const batch = websites.slice(i, i + batchSize);
+                const statusPromises = batch.map(site => checkWebsiteStatus(site.url));
+                const statuses = await Promise.allSettled(statusPromises);
+                
+                statuses.forEach((result, index) => {
+                    if (result.status === 'fulfilled') {
+                        websites[i + index].status = result.value;
+                    } else {
+                        websites[i + index].status = 'offline';
+                    }
+                });
+                
+                updateStats();
+                renderWebsites();
+                
+                if (i + batchSize < websites.length) {
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+            }
+        }
+        
+        // Check individual website status
+        async function checkWebsiteStatus(url) {
+            let cleanUrl = url.trim();
+            if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
+                cleanUrl = 'https://' + cleanUrl;
+            }
+            cleanUrl = cleanUrl.replace(/\s+/g, '');
+            
+            try {
+                const proxyUrl = 'https://corsproxy.io/?';
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
+                
+                const response = await fetch(proxyUrl + encodeURIComponent(cleanUrl), { 
+                    method: 'HEAD',
+                    mode: 'cors',
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                return response.ok ? 'online' : 'offline';
+            } catch (error) {
+                return 'offline';
+            }
+        }
+        
+        // Advanced filter function
+        function filterWebsites() {
+            const searchText = searchInput.value.toLowerCase();
+            
+            if (!searchText) {
+                filteredWebsites = [...websites];
+            } else {
+                const { includeTerms, excludePatterns } = parseSearchQuery(searchText);
+                
+                filteredWebsites = websites.filter(site => {
+                    const matchesAllIncludeTerms = includeTerms.every(term => 
+                        (site.url && site.url.toLowerCase().includes(term)) ||
+                        (site.type && site.type.toLowerCase().includes(term)) ||
+                        (site.language && site.language.toLowerCase().includes(term)) ||
+                        (term === 'online' && site.status === 'online') ||
+                        (term === 'offline' && site.status === 'offline') ||
+                        (term === 'pending' && site.status === 'pending')
+                    );
+                    
+                    const matchesAnyExcludePattern = excludePatterns.some(pattern => 
+                        (site.url && site.url.toLowerCase().includes(pattern)) ||
+                        (site.type && site.type.toLowerCase().includes(pattern)) ||
+                        (site.language && site.language.toLowerCase().includes(pattern)) ||
+                        (pattern === 'online' && site.status === 'online') ||
+                        (pattern === 'offline' && site.status === 'offline') ||
+                        (pattern === 'pending' && site.status === 'pending')
+                    );
+                    
+                    return matchesAllIncludeTerms && !matchesAnyExcludePattern;
+                });
+            }
+            
+            currentPage = 1;
+            updatePagination();
+            renderWebsites();
+        }
+        
+        // Parse search query
+        function parseSearchQuery(searchText) {
+            const includeTerms = [];
+            const excludePatterns = [];
+            
+            const parts = searchText.split(',').map(part => part.trim()).filter(part => part);
+            
+            parts.forEach(part => {
+                if (part.startsWith('exclude:')) {
+                    const pattern = part.substring(8).trim();
+                    if (pattern) {
+                        excludePatterns.push(pattern);
+                    }
+                } else {
+                    includeTerms.push(part);
+                }
+            });
+            
+            return { includeTerms, excludePatterns };
+        }
+        
+        // Sort websites
+        function sortWebsites(criteria, order = 'desc') {
+            document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (criteria === 'reset') {
+                currentSort = null;
+                filteredWebsites = [...websites];
+                sortReset.classList.add('active');
+            } else {
+                currentSort = { criteria, order };
+                
+                if (criteria === 'upvotes' && order === 'desc') sortUpvotes.classList.add('active');
+                if (criteria === 'downvotes' && order === 'desc') sortDownvotes.classList.add('active');
+                if (criteria === 'upvotes' && order === 'asc') sortLeastUpvotes.classList.add('active');
+                if (criteria === 'downvotes' && order === 'asc') sortLeastDownvotes.classList.add('active');
+                
+                filteredWebsites.sort((a, b) => {
+                    if (order === 'desc') {
+                        return b[criteria] - a[criteria];
+                    } else {
+                        return a[criteria] - b[criteria];
+                    }
+                });
+            }
+            
+            currentPage = 1;
+            updatePagination();
+            renderWebsites();
+        }
+        
+        // Vote for a website
+        async function voteForWebsite(url, voteType) {
+            try {
+                const website = websites.find(site => site.url === url);
+                if (!website) return;
+
+                const userVoteKey = `vote_${url}`;
+                if (userVotes[userVoteKey]) {
+                    showNotification('You have already voted for this website!', true);
+                    return;
+                }
+
+                if (voteType === 'up') {
+                    website.upvotes += 1;
+                } else if (voteType === 'down') {
+                    website.downvotes += 1;
+                }
+
+                userVotes[userVoteKey] = voteType;
+                localStorage.setItem('doxUserVotes', JSON.stringify(userVotes));
+
+                renderWebsites();
+
+                const voteUrl = `${GOOGLE_SCRIPT_URL}?url=${encodeURIComponent(url)}&voteType=${voteType}`;
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                iframe.src = voteUrl;
+                document.body.appendChild(iframe);
+                
+                showNotification('Vote recorded! Refreshing data...');
+                
+                setTimeout(() => {
+                    iframe.remove();
+                    loadWebsites();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error voting:', error);
+                showNotification('Error submitting vote', true);
+                
+                const website = websites.find(site => site.url === url);
+                if (website) {
+                    if (voteType === 'up') {
+                        website.upvotes -= 1;
+                    } else if (voteType === 'down') {
+                        website.downvotes -= 1;
+                    }
+                }
+                delete userVotes[userVoteKey];
+                localStorage.setItem('doxUserVotes', JSON.stringify(userVotes));
+                renderWebsites();
+            }
+        }
+        
+        // Refresh all data
+        async function refreshAllData() {
+            showNotification('Refreshing all data...');
+            await loadWebsites();
+            showNotification('Data refreshed successfully!');
+        }
+        
+        // Update statistics
+        function updateStats() {
+            const online = websites.filter(site => site.status === 'online').length;
+            const offline = websites.filter(site => site.status === 'offline').length;
+            const pending = websites.filter(site => site.status === 'pending').length;
+            const total = websites.length;
+            
+            onlineCount.textContent = online;
+            offlineCount.textContent = offline;
+            pendingCount.textContent = pending;
+            totalCount.textContent = total;
+        }
+        
+        // Render websites
+        function renderWebsites() {
+            const currentPageData = getCurrentPageData();
+            
+            if (currentPageData.length === 0) {
+                websitesContainer.innerHTML = '<div class="no-results">No websites match your search criteria.</div>';
+                return;
+            }
+            
+            const table = document.createElement('table');
+            table.className = 'websites-table';
+            
+            const thead = document.createElement('thead');
+            thead.innerHTML = `
+                <tr>
+                    <th>URL</th>
+                    <th>Status</th>
+                    <th>Type</th>
+                    <th>Language</th>
+                    <th>Votes</th>
+                </tr>
+            `;
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            
+            currentPageData.forEach(site => {
+                const row = document.createElement('tr');
+                const statusClass = `status-${site.status}`;
+                const fullUrl = site.url.startsWith('http') ? site.url : `https://${site.url}`;
+                const userVoteKey = `vote_${site.url}`;
+                const hasVoted = userVotes[userVoteKey];
+                
+                row.innerHTML = `
+                    <td class="url-cell">
+                        <a href="${fullUrl}" target="_blank" class="url-link">${site.url}</a>
+                    </td>
+                    <td class="status-cell">
+                        <span class="status-badge ${statusClass}">${site.status.toUpperCase()}</span>
+                    </td>
+                    <td class="type-cell">${site.type}</td>
+                    <td class="lang-cell">${site.language}</td>
+                    <td class="votes-cell">
+                        <div class="votes-container">
+                            <button class="vote-btn upvote-btn ${hasVoted === 'up' ? 'voted' : ''}" 
+                                    data-url="${site.url}" data-vote="up"
+                                    ${hasVoted ? 'disabled' : ''}>
+                                <i class="fas fa-thumbs-up"></i>
+                            </button>
+                            <span class="vote-count upvote-count">${site.upvotes}</span>
+                            <button class="vote-btn downvote-btn ${hasVoted === 'down' ? 'voted' : ''}" 
+                                    data-url="${site.url}" data-vote="down"
+                                    ${hasVoted ? 'disabled' : ''}>
+                                <i class="fas fa-thumbs-down"></i>
+                            </button>
+                            <span class="vote-count downvote-count">${site.downvotes}</span>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            table.appendChild(tbody);
+            websitesContainer.innerHTML = '';
+            websitesContainer.appendChild(table);
+            
+            updatePagination();
+            
+            document.querySelectorAll('.vote-btn:not(:disabled)').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const url = this.getAttribute('data-url');
+                    const voteType = this.getAttribute('data-vote');
+                    voteForWebsite(url, voteType);
+                });
+            });
+        }
+        
+        // Show loading message
+        function showLoading(message = 'Loading...') {
+            websitesContainer.innerHTML = `<div class="loading">${message}</div>`;
+        }
+        
+        // Show error message
+        function showError(message) {
+            websitesContainer.innerHTML = `<div class="error">${message}</div>`;
+        }
+    </script>
+<script data-cfasync="false" type='text/javascript' src='//chaindoorman.com/5b/f3/91/5bf391e9931534e26dec2cea27a14899.js'></script>
+</body>
+</html>
